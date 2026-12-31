@@ -836,7 +836,8 @@ vars_to_check <- c(
   "chronic_condition_number", # Number of chronic conditions
   "GEN_005",                  # Overall perceived health
   "mental_health",            # Mental health condition
-  "GENDVSWL"                  # Life satisfaction
+  "GENDVSWL",                  # Life satisfaction
+  "PEX_090"
 )
 
 # Frequency tables
@@ -2176,19 +2177,28 @@ parallel::stopCluster(cl)
 registerDoSEQ()
 
 ```
-
 ```{r}
 library(patchwork)
+
 rf_combined_plot <- (
   arth_rf_importance_plot /
   male_rf_importance_plot /
   female_rf_importance_plot
 ) +
+  plot_layout(heights = c(1, 1, 1)) +
   plot_annotation(tag_levels = "A")
 
+# Display figure
 rf_combined_plot
 
-ggsave("RF_Combined_Importance.pdf", width = 9, height = 15)
+# Export as a single portrait PDF page
+ggsave(
+  "Figure2.pdf",
+  plot = rf_combined_plot,
+  width = 8.5,
+  height = 11,
+  units = "in"
+)
 ```
 
 
